@@ -32,19 +32,19 @@ flowchart LR
 
 | Guía | Contenido principal | Comandos y atajos clave |
 | :--- | :--- | :--- |
-| [1. TUI, navegación y gestión del contexto](01-tui-y-contexto.md) | Creación de `01-demo/index.html`, barra `/`, referencias `@`, modo Shell `!`, panel lateral, límite del 45–50 %, `/compact` y sesiones | `/`, `@`, `!`, `++ctrl+p++`, `++ctrl+u++`, `++ctrl+w++`, `++ctrl+x++ ++b++`, `/compact`, `opencode -c` |
-| [2. Comandos `/undo`, `/redo` y Git](02-undo-redo-git.md) | Por qué `/undo` solo revierte mensajes sin Git, inicialización de Git paso a paso, pruebas con colores pastel en `index.html` | `git init`, `/undo` (`++ctrl+x++ ++u++`), `/redo` (`++ctrl+x++ ++r++`) |
+| [1. TUI, navegación y gestión del contexto](01-tui-y-contexto.md) | Creación de `01-demo/index.html`, barra `/`, referencias `@`, modo Shell `!`, panel lateral, límite del 45–50 %, `/compact` y sesiones | `/`, `@`, `!`, ++ctrl+p++, ++ctrl+u++, ++ctrl+w++, ++ctrl+x++ ++b++, `/compact`, `opencode -c` |
+| [2. Comandos `/undo`, `/redo` y Git](02-undo-redo-git.md) | Por qué `/undo` solo revierte mensajes sin Git, inicialización de Git paso a paso, pruebas con colores pastel en `index.html` | `git init`, `/undo` (++ctrl+x++ ++u++), `/redo` (++ctrl+x++ ++r++) |
 | [3. `/init`, `AGENTS.md` y patrones a ignorar](03-init-agents-ignore.md) | Uso de `README.md` previo a `/init`, generación y mantenimiento de `AGENTS.md`, diferencia práctica entre `.gitignore` y `.ignore` | `/init`, `@style-guide.md`, `.gitignore`, `.ignore` |
-| [4. `Plan Mode`, `Build Mode` y comparación de modelos](04-plan-mode-y-agentes.md) | Cambio entre modo lectura (`Plan`) y escritura (`Build`), asignación de modelos por agente, instalación de Tailwind Play CDN y revisión con `git diff` | `++tab++`, `/models`, `git diff`, `git log` |
-| [5. Batería de ejercicios (Módulo 03)](05-ejercicios.md) | 9 ejercicios de dificultad incremental con pistas y soluciones ocultas cubriendo TUI, contexto, `/compact`, `/undo` con Git, `/init`, `.ignore`, `Plan Mode` y auditoría | Todos los comandos y atajos del módulo |
+| [4. `Plan Mode`, `Build Mode` y comparación de modelos](04-plan-mode-y-agentes.md) | Cambio entre modo lectura (`Plan`) y escritura (`Build`), asignación de modelos por agente, instalación de Tailwind Play CDN y revisión con `git diff` | ++tab++, `/models`, `git diff`, `git log` |
+| [5. Batería de ejercicios (Módulo 03)](05-ejercicios.md) | 14 ejercicios prácticos clasificados por los 4 bloques del módulo (TUI y contexto, `/undo` y `/redo` con Git, `/init` y `.ignore`, `Plan Mode` y auditoría) con pistas y soluciones ocultas | Todos los comandos y atajos del módulo |
 
 ---
 
 ## Checklist de dominio del módulo
 
 - [ ] Crear un proyecto demo (`01-demo/index.html`) y abrir OpenCode dentro de su carpeta raíz.
-- [ ] Dominar la TUI: comandos `/`, paleta `++ctrl+p++`, referencias físicas `@archivo`, modo Shell `!` y barra lateral `++ctrl+x++ ++b++`.
-- [ ] Mantener el contexto por debajo del **45–50 %** usando sesiones nuevas (`++ctrl+x++ ++n++`) o `/compact` cuando sea necesario continuar la misma tarea.
+- [ ] Dominar la TUI: comandos `/`, paleta ++ctrl+p++, referencias físicas `@archivo`, modo Shell `!` y barra lateral ++ctrl+x++ ++b++.
+- [ ] Mantener el contexto por debajo del **45–50 %** usando sesiones nuevas (++ctrl+x++ ++n++) o `/compact` cuando sea necesario continuar la misma tarea.
 - [ ] Inicializar Git (`git init` + primer *commit*) para que `/undo` y `/redo` reviertan tanto mensajes como cambios en archivos.
 - [ ] Generar `AGENTS.md` con `/init` a partir de un `README.md` claro y restringir archivos sensibles o pesados con `.gitignore` y `.ignore`.
 - [ ] Planificar en `Plan Mode` (solo lectura) antes de ejecutar en `Build Mode`, y auditar siempre los cambios finales con `git diff`.

@@ -37,7 +37,7 @@ flowchart LR
 - [x] **[2. Proveedores y modelos de IA](02-proveedores-modelos.md)** — Cómo conectar **OpenCode Zen** (gratis), **OpenAI** (ChatGPT Plus/Pro), **OpenCode Go** y **Ollama** (modelos locales en tu PC), más qué NO debes conectar (Anthropic).
 - [x] **[3. Instrucciones globales y memoria](03-instrucciones-globales.md)** — Dónde guarda OpenCode su configuración, cómo crear `opencode.jsonc` e `instructions.md` globales, cómo reiniciar sesiones con `opencode -c` y cómo resolver errores de sintaxis JSON.
 - [x] **[4. Personalización del TUI (`tui.json`)](04-configuracion-tui.md)** — Cómo activar notificaciones de escritorio y sonidos cuando OpenCode termina una tarea o pide permiso, y resumen de atajos esenciales.
-- [x] **[5. Batería de ejercicios (Módulo 02)](05-ejercicios.md)** — 8 ejercicios de dificultad incremental con pistas y soluciones ocultas que cubren instalación, proveedores, memoria global y `tui.json`.
+- [x] **[5. Batería de ejercicios (Módulo 02)](05-ejercicios.md)** — 18 ejercicios prácticos clasificados por los 4 bloques del módulo (instalación, proveedores por API Key / cuenta OAuth / Ollama, memoria global y `tui.json`) con pistas y soluciones ocultas.
 
 ??? note "Lecciones originales del módulo en la carpeta"
     1. `01. Introducción`

@@ -15,7 +15,11 @@ Aunque OpenCode ofrece una aplicación de escritorio (*OpenCode Desktop*, en bet
 
 - **Independencia total**: funciona igual sin importar si programas en VS Code, Cursor, Xcode, Android Studio o cualquier otro editor.
 - **Actualizaciones más rápidas**: el instalador oficial (`curl`) descarga las novedades directamente del equipo de OpenCode, mientras que gestores de terceros (como Homebrew) o extensiones suelen tardar más en actualizarse.
-- **Menos limitaciones**: la interfaz de terminal (TUI) tiene acceso completo a todas las funciones y atajos del agente.
+- **Menos limitaciones**: la interfaz de terminal (TUI) tiene acceso completo a todas las funciones y atajos del agente (mientras que *OpenCode Desktop* está en beta y las extensiones solo exponen una parte de las funciones).
+
+!!! info "Terminales recomendadas y ecosistemas de integración"
+    - **Emuladores de terminal modernos** recomendados en la documentación oficial de OpenCode: **WezTerm**, **Alacritty**, **Ghostty**, **Kitty** (y en los vídeos del curso se utiliza **Warp**; en Windows funciona muy bien con **Windows Terminal** + WSL o PowerShell).
+    - En la página de descargas (`opencode.ai`) también verás **integraciones para GitHub y GitLab**, que se utilizarán más adelante en el curso para trabajar con OpenCode en repositorios y *Pull Requests*.
 
 ---
 
@@ -30,11 +34,11 @@ Abre tu terminal (no hace falta abrirla como administrador) y ejecuta el comando
     ```
 
     !!! tip "Ventaja del comando `curl`"
-        Este mismo comando sirve tanto para **instalar** OpenCode por primera vez como para **actualizarlo** a la última versión en el futuro.
+        Este mismo comando sirve tanto para **instalar** OpenCode por primera vez como para **actualizarlo** a la última versión en el futuro (si ya estás al día, simplemente te indicará `Version X.Y.Z already installed`).
 
 === "Windows (WSL / Chocolatey / Scoop)"
 
-    En Windows, la documentación oficial recomienda usar **WSL** (*Windows Subsystem for Linux*) con el comando `curl` de la pestaña anterior. Si prefieres instalarlo de forma nativa en PowerShell:
+    En Windows, la documentación oficial recomienda usar **WSL** (*Windows Subsystem for Linux*) con el comando `curl` de la pestaña anterior para obtener la mejor compatibilidad y rendimiento. Si prefieres instalarlo de forma nativa en PowerShell:
 
     ```powershell
     # Con Chocolatey
@@ -44,22 +48,27 @@ Abre tu terminal (no hace falta abrirla como administrador) y ejecuta el comando
     scoop install opencode
     ```
 
-=== "Node.js / Otros gestores"
+=== "Node.js / Otros gestores / Docker"
 
-    Si ya trabajas con JavaScript o prefieres otro gestor de paquetes:
+    Si ya trabajas con JavaScript o prefieres otro gestor de paquetes o contenedor:
 
     ```bash
-    # npm
+    # npm / bun / pnpm / yarn
     npm install -g opencode-ai
-
-    # bun
     bun add -g opencode-ai
 
-    # Homebrew (macOS / Linux)
+    # Homebrew (macOS / Linux — tap oficial más actualizado)
     brew install anomalyco/tap/opencode
 
-    # Arch Linux (paru)
-    paru -S opencode
+    # Arch Linux (estable y AUR)
+    sudo pacman -S opencode
+    paru -S opencode-bin
+
+    # Mise
+    mise use -g github:anomalyco/opencode
+
+    # Docker (sin instalar localmente)
+    docker run -it --rm ghcr.io/anomalyco/opencode
     ```
 
 ---
@@ -116,10 +125,23 @@ Tras unos segundos cargará la **TUI** (*Terminal User Interface*). Aunque esté
 ### Primeros ajustes recomendados en el TUI
 
 1. **Cambiar el tema visual**:
-   Escribe `/theme` (o `/themes`) en el cuadro de texto y pulsa ++enter++. En el curso se utiliza **`tokyonight`**, pero puedes elegir el que más te guste.
+   Escribe `/theme` (o `/themes`) en el cuadro de texto y pulsa ++enter++. En el curso se utiliza **`tokyonight`**, pero puedes elegir el que más te guste (por ejemplo, `monokai`, `solarized`, `synthwave84`, `vercel`, etc.).
 2. **Ocultar o mostrar la barra lateral derecha**:
-   La barra lateral muestra información útil (tokens consumidos, LSP, ruta actual), pero ocupa espacio cuando no la necesitas. Para ocultarla o volverla a mostrar, usa el atajo líder:
-   - Pulsa ++ctrl+x++, suelta ambas teclas y luego pulsa ++b++.
+    La barra lateral muestra información muy útil (tokens consumidos, porcentaje de contexto, gasto en dólares, estado del **LSP** —*Language Server Protocol*, el motor de análisis de código—, ruta actual y versión), pero ocupa espacio cuando no la necesitas. Para ocultarla o volverla a mostrar, usa el atajo con **tecla líder**:
+
+    - Pulsa ++ctrl+x++, **suelta ambas teclas** y luego pulsa ++b++.
+
+### Comandos rápidos de arranque desde terminal (CLI)
+
+Además de escribir simplemente `opencode` dentro de tu proyecto, te resultará muy útil conocer estas variantes de arranque que verás a lo largo del curso:
+
+| Comando | Qué hace |
+| :--- | :--- |
+| `opencode` | Abre el TUI en la carpeta actual. |
+| `opencode /ruta/proyecto` | Abre el TUI directamente en otro directorio. |
+| `opencode -c` | Abre OpenCode **continuando la última sesión** de ese proyecto. |
+| `opencode -s <sessionID>` | Continúa una sesión específica por su ID. |
+| `opencode -m <proveedor/modelo>` | Arranca usando directamente un modelo concreto. |
 
 ---
 

@@ -15,6 +15,18 @@ En el vídeo se le hace directamente esta pregunta a OpenCode:
 
 > *"¿En qué lugares OpenCode guarda su configuración o memoria, ya sea a nivel de proyecto o a nivel global?"*
 
+!!! info "Qué ocurre al preguntar esto: permisos externos (`Permission required`) y detalles de la TUI"
+    Como OpenCode se está ejecutando dentro de `01-demo` y necesita consultar directorios fuera de esa carpeta (por ejemplo `~/.local/share/opencode/*`), te mostrará una tarjeta interactiva de **`Permission required`** pidiendo confirmación antes de leer fuera del proyecto:
+
+    - **`Allow once`**: autoriza solo esa lectura puntual (opción recomendada y más segura).
+    - **`Allow always`**: aprueba ese acceso para el resto de la sesión sin volver a preguntar.
+    - **`Reject`**: rechaza el acceso (el agente responderá sin consultar ese directorio).
+
+    Dos detalles prácticos de la interfaz que notarás durante estas consultas:
+
+    - **`Click to expand`**: las salidas largas de herramientas aparecen contraídas para mantener limpio el chat; haz clic sobre ellas para expandirlas.
+    - **Copia automática al seleccionar**: en la TUI de OpenCode, seleccionar cualquier texto con el ratón lo copia automáticamente al portapapeles (verás el aviso `Copied to clipboard`).
+
 OpenCode organiza sus archivos en **cuatro niveles**:
 
 === "1. Global (tu usuario)"
@@ -103,8 +115,19 @@ Dentro de `~/.config/opencode/`, abre `opencode.jsonc` (o `opencode.json`) con t
 }
 ```
 
-!!! tip "¿Para qué sirve `$schema`?"
+!!! tip "¿Para qué sirve `$schema` y cómo explorarlo?"
     La línea `"$schema": "https://opencode.ai/config.json"` permite que editores como VS Code o Cursor validen automáticamente tus opciones de configuración y te muestren autocompletado.
+
+    Además, puedes hacer ++ctrl++ + clic (Windows/Linux) o ++alt++ + clic / ++cmd++ + clic (macOS) sobre esa URL en tu editor para inspeccionar el esquema oficial completo y ver todas las claves soportadas (`model`, `small_model`, `autoupdate`, `default_agent`, `permission`, `compaction`, `formatter`, `lsp`, `snapshot`, entre otras).
+
+??? info "Variables de entorno y sustitución de secretos en `opencode.jsonc`"
+    Si necesitas configurar OpenCode en distintos entornos o evitar escribir claves secretas en texto plano dentro de archivos versionados con Git, OpenCode soporta:
+
+    - **Variables de entorno de configuración**:
+        - `OPENCODE_CONFIG`: ruta a un archivo de configuración alternativo.
+        - `OPENCODE_CONFIG_DIR`: directorio de configuración personalizado.
+        - `OPENCODE_CONFIG_CONTENT`: configuración JSON inyectada directamente por variable de entorno (muy útil en CI/CD).
+    - **Sustitución dinámica `{env:...}`**: dentro de `opencode.jsonc` puedes referenciar variables de entorno con la sintaxis `{env:ANTHROPIC_API_KEY}` o `{env:OPENCODE_MODEL}` en lugar de escribir credenciales directamente.
 
 ---
 
@@ -167,3 +190,6 @@ CommaExpected at line 3, column 3
 ```
 
 **Solución:** abre `opencode.jsonc`, corrige las comas sobrantes o faltantes hasta que no haya subrayados rojos en tu editor, guarda el archivo y vuelve a ejecutar `opencode -c`.
+
+!!! note "Nota sobre `opencode doctor`"
+    En el vídeo se prueba a ejecutar `opencode doctor` para diagnosticar el archivo de configuración, pero **ese subcomando no existe en esta versión** (OpenCode interpreta `doctor` como una ruta de carpeta y muestra `Failed to change directory to .../doctor`). La forma correcta de comprobar si tu `opencode.jsonc` es válido es simplemente ejecutar `opencode -c` (o `opencode`) y revisar el bloque `--- Errors ---` si hubiera algún fallo.
